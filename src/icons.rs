@@ -1,4 +1,4 @@
-//! Rustudio logo, bundled primitive artwork, and Tabler class glyphs.
+//! SageStudio logo, bundled primitive artwork, and Tabler class glyphs.
 
 use egui::{Painter, Rect, Sense, Vec2};
 
@@ -8,7 +8,7 @@ const LOGO_PNG: &[u8] = include_bytes!("../assets/icons/rustudio-256.png");
 const CHRISTMAS_LOGO_PNG: &[u8] = include_bytes!("../assets/icons/rustudio-christmas-64.png");
 
 pub fn paint_logo(p: &Painter, r: Rect) {
-    let id = egui::Id::new("rustudio-app-icon");
+    let id = egui::Id::new("sagestudio-app-icon");
     let texture = p
         .ctx()
         .data_mut(|data| data.get_temp::<egui::TextureHandle>(id))
@@ -49,7 +49,7 @@ pub fn logo(ui: &mut egui::Ui, size: f32) {
 pub fn logo_rgba(size: u32) -> Vec<u8> {
     let bytes = if crate::christmas::is_active() { CHRISTMAS_LOGO_PNG } else { LOGO_PNG };
     let image = image::load_from_memory(bytes)
-        .expect("embedded Rustudio icon must be a valid PNG")
+        .expect("embedded SageStudio icon must be a valid PNG")
         .to_rgba8();
     if image.width() == size && image.height() == size {
         return image.into_raw();
@@ -72,7 +72,7 @@ pub fn paint_class_icon(p: &Painter, r: Rect, class: &str) {
 
 /// Paints an instance icon in Explorer, checking active Icon Pack overrides
 /// first (including runtime Modern/Classic Studio icons) before falling back to
-/// RusTudio's bundled primitive shape artwork and Tabler class glyphs.
+/// SageStudio's bundled primitive shape artwork and Tabler class glyphs.
 pub fn paint_instance_icon(p: &Painter, r: Rect, class: &str, shape: Option<u32>) {
     if let Some(ov) = crate::addons::resolve_class_icon(class) {
         match ov {
