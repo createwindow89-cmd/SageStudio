@@ -8,7 +8,7 @@
 #   tools/android/build-apk.sh --universal     # arm64-v8a + x86_64 APK
 #   tools/android/build-apk.sh --profile agent # faster incremental build profile
 #
-# Output: target/android/rustudio-<version>-<abi>.apk
+# Output: target/android/SageStudio-<version>-<abi>.apk
 set -euo pipefail
 
 cd "$(dirname "$0")/../.."
