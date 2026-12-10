@@ -21,16 +21,21 @@ use rustudio_engine::{theme, ti};
 use super::rgba_to_color32;
 
 const QUICK_ACCENTS: &[(&str, [u8; 3])] = &[
-    ("Studio Blue", [51, 95, 255]),
-    ("Sky", [14, 165, 233]),
-    ("Cyan", [6, 182, 212]),
-    ("Emerald", [16, 185, 129]),
-    ("Amber", [245, 158, 11]),
+    ("Red", [239, 68, 68]),
     ("Orange", [249, 115, 22]),
-    ("Rose", [244, 63, 94]),
-    ("Pink", [236, 72, 153]),
+    ("Yellow", [234, 179, 8]),
+    ("Lime", [132, 204, 22]),
+    ("Green", [34, 197, 94]),
+    ("Emerald", [16, 185, 129]),
+    ("Teal", [20, 184, 166]),
+    ("Cyan", [6, 182, 212]),
+    ("Sky", [14, 165, 233]),
+    ("Blue", [59, 130, 246]),
+    ("Indigo", [99, 102, 241]),
     ("Violet", [139, 92, 246]),
-    ("Crimson", [220, 38, 38]),
+    ("Purple", [168, 85, 247]),
+    ("Pink", [236, 72, 153]),
+    ("Rose", [244, 63, 94]),
 ];
 
 const LUAU_PREVIEW_SNIPPET: &str = "\
@@ -743,7 +748,7 @@ impl ThemeCustomizerDialog {
 
                 ui.horizontal_wrapped(|ui| {
                     ui.spacing_mut().item_spacing = Vec2::new(5.0, 5.0);
-                    ui.label(RichText::new("Accents").small().color(theme::text_dim()));
+                    ui.label(RichText::new("Rainbow Spectrum").small().color(theme::text_dim()));
                     for (name, [r, g, b]) in QUICK_ACCENTS {
                         let col = Color32::from_rgb(*r, *g, *b);
                         let is_cur = self.draft.accent == Rgba::rgb(*r, *g, *b);
