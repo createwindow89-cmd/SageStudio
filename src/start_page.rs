@@ -1136,7 +1136,7 @@ impl Editor {
             crate::icons::logo(ui, if narrow { 24.0 } else { 26.0 });
             if !narrow || ui.available_width() > 300.0 {
                 ui.add_space(4.0);
-                ui.label(RichText::new("rustudio").size(if narrow { 15.0 } else { 16.0 }).strong().color(theme::text()));
+                ui.label(RichText::new("SageStudio").size(if narrow { 15.0 } else { 16.0 }).strong().color(theme::text()));
             }
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 let mut label = match &self.game.account.state {
@@ -1292,7 +1292,7 @@ impl Editor {
         });
         ui.with_layout(egui::Layout::bottom_up(egui::Align::Min), |ui| {
             ui.label(
-                RichText::new(format!("rustudio {}", env!("CARGO_PKG_VERSION")))
+                RichText::new(format!("SageStudio {}", env!("CARGO_PKG_VERSION")))
                     .small()
                     .color(theme::text_dim()),
             );
