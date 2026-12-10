@@ -14,6 +14,16 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 ROOT=$(pwd)
 
+# Render the approved SageStudio cube artwork before Rust embeds its logo PNGs.
+# The SVG is the single source of truth for app chrome, December branding, and launcher icons.
+if ! command -v rsvg-convert >/dev/null 2>&1; then
+    echo "rsvg-convert is required (install librsvg2-bin)" >&2
+    exit 1
+fi
+rsvg-convert -w 256 -h 256 "$ROOT/assets/icons/sagestudio-christmas.svg" -o "$ROOT/assets/icons/rustudio-256.png"
+rsvg-convert -w 64 -h 64 "$ROOT/assets/icons/sagestudio-christmas.svg" -o "$ROOT/assets/icons/rustudio-christmas-64.png"
+rsvg-convert -w 1024 -h 1024 "$ROOT/assets/icons/sagestudio-christmas.svg" -o "$ROOT/assets/icons/rustudio-christmas-1024.png"
+
 ABIS=("arm64-v8a")
 OUT_SUFFIX="arm64-v8a"
 PROFILE="release"
@@ -178,12 +188,12 @@ mkdir -p \
     "$STAGE/res/mipmap-xhdpi" \
     "$STAGE/res/mipmap-xxhdpi" \
     "$STAGE/res/mipmap-xxxhdpi"
-# SageStudio Christmas launcher artwork (Ferris mascot with Santa hat).
-cp "$ROOT/assets/icons/rustudio-christmas-64.png"   "$STAGE/res/mipmap-mdpi/ic_launcher.png"
-cp "$ROOT/assets/icons/rustudio-christmas-64.png"   "$STAGE/res/mipmap-hdpi/ic_launcher.png"
-cp "$ROOT/assets/icons/rustudio-christmas-1024.png" "$STAGE/res/mipmap-xhdpi/ic_launcher.png"
-cp "$ROOT/assets/icons/rustudio-christmas-1024.png" "$STAGE/res/mipmap-xxhdpi/ic_launcher.png"
-cp "$ROOT/assets/icons/rustudio-christmas-1024.png" "$STAGE/res/mipmap-xxxhdpi/ic_launcher.png"
+# SageStudio Christmas launcher artwork (custom cube mark with Santa hat).
+rsvg-convert -w 48 -h 48 "$ROOT/assets/icons/sagestudio-christmas.svg" -o "$STAGE/res/mipmap-mdpi/ic_launcher.png"
+rsvg-convert -w 72 -h 72 "$ROOT/assets/icons/sagestudio-christmas.svg" -o "$STAGE/res/mipmap-hdpi/ic_launcher.png"
+rsvg-convert -w 96 -h 96 "$ROOT/assets/icons/sagestudio-christmas.svg" -o "$STAGE/res/mipmap-xhdpi/ic_launcher.png"
+rsvg-convert -w 144 -h 144 "$ROOT/assets/icons/sagestudio-christmas.svg" -o "$STAGE/res/mipmap-xxhdpi/ic_launcher.png"
+rsvg-convert -w 192 -h 192 "$ROOT/assets/icons/sagestudio-christmas.svg" -o "$STAGE/res/mipmap-xxxhdpi/ic_launcher.png"
 
 # 4. Stage bundled runtime resources (extracted on launch by SageStudioActivity).
 cp "$ROOT/api-dump.json" "$STAGE/assets/resources/api-dump.json"
