@@ -21,7 +21,7 @@
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
     <application
-        android:label="Rustudio"
+        android:label="SageStudio"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:hasCode="true"
@@ -33,7 +33,7 @@
 
         <activity
             android:name="io.github.rippelz.rustudio.RustudioActivity"
-            android:label="Rustudio"
+            android:label="SageStudio"
             android:exported="true"
             android:launchMode="singleTask"
             android:screenOrientation="fullUser"
@@ -80,7 +80,7 @@
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Keeps the active Rustudio 3D editor session, unsaved place state, and Team Create connection alive while switching between apps." />
+                android:value="Keeps the active SageStudio 3D editor session, unsaved place state, and Team Create connection alive while switching between apps." />
         </service>
     </application>
 </manifest>
